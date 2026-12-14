@@ -69,18 +69,7 @@ struct GitHubRelease: Decodable {
     Task {
       defer { checking = false }
       do {
-        var req = URLRequest(
-          url: URL(string: "https://api.github.com/repos/wanglilli/FlashFind/releases/latest")!,
-          cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
-        req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        req.setValue("FlashFind/" + Self.current, forHTTPHeaderField: "User-Agent")
-        let session = URLSession(configuration: .ephemeral)
-        defer { session.finishTasksAndInvalidate() }
-        let (data, resp) = try await session.data(for: req)
-        guard let http = resp as? HTTPURLResponse, http.statusCode == 200,
-          http.url?.host == "api.github.com"
-        else { throw URLError(.badServerResponse) }
-        let rel = try JSONDecoder().decode(GitHubRelease.self, from: data)
+        let rel = try await Self.latest()
         let available = try rel.newer(than: Self.current)
         defaults.set(Date(), forKey: "lastUpdateCheck")
         newer = available ? rel : nil
@@ -96,6 +85,37 @@ struct GitHubRelease: Decodable {
         status = "未能查询 GitHub Releases，请检查网络或稍后重试。"
         if manual { showResult(failed: true) }
       }
+    }
+  }
+  static func latest() async throws -> GitHubRelease {
+    var req = URLRequest(
+      url: URL(string: "https://api.github.com/repos/wanglilli/FlashFind/releases/latest")!,
+      cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+    req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+    req.setValue("FlashFind/" + Self.current, forHTTPHeaderField: "User-Agent")
+    let session = URLSession(configuration: .ephemeral)
+    defer { session.finishTasksAndInvalidate() }
+    do {
+      let (data, resp) = try await session.data(for: req)
+      guard let http = resp as? HTTPURLResponse, http.statusCode == 200,
+        http.url?.host == "api.github.com"
+      else { throw URLError(.badServerResponse) }
+      return try JSONDecoder().decode(GitHubRelease.self, from: data)
+    } catch {
+      // Public GitHub networks may share the anonymous API rate limit.
+      // A redirect from the canonical latest page supplies the stable tag.
+      let url = URL(string: GitHubRelease.base + "/latest")!
+      var fallback = URLRequest(
+        url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+      fallback.setValue("FlashFind/" + Self.current, forHTTPHeaderField: "User-Agent")
+      let (_, response) = try await session.data(for: fallback)
+      guard let http = response as? HTTPURLResponse, http.statusCode == 200, let target = http.url,
+        target.scheme == "https", target.host == "github.com",
+        target.deletingLastPathComponent().path == url.deletingLastPathComponent().path + "/tag",
+        GitHubRelease.version(target.lastPathComponent) != nil
+      else { throw URLError(.badServerResponse) }
+      return GitHubRelease(
+        tag_name: target.lastPathComponent, draft: false, prerelease: false, assets: [])
     }
   }
   private func showResult(failed: Bool = false) {
