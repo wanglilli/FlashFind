@@ -1,5 +1,8 @@
-FlashFind uses the following components. Native window and table code adapted from the supplied everything-rs project (workspace license MIT). The MIT text for the application is included separately in LICENSE.
+FlashFind
+Copyright 2026 wanglilli and FlashFind contributors
+Licensed under the Apache License, Version 2.0. See LICENSE.
 
+Third-party components retain their respective licenses.
 
 ---- anyhow 1.0.104 / LICENSE-MIT ----
 

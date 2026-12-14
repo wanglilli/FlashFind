@@ -2,7 +2,7 @@
 <h1 align="center">FlashFind</h1>
 <p align="center"><strong>记得文件名的一部分，就能从 Mac 和外接盘里找到它。</strong></p>
 <p align="center">Native file search for macOS · Rust · SwiftUI · AppKit</p>
-<p align="center"><a href="https://github.com/wanglilli/FlashFind/releases/latest"><strong>下载 macOS 版</strong></a>　·　<a href="docs/BENCHMARKS.md">性能实测</a>　·　<a href="https://github.com/wanglilli/FlashFind/issues">反馈问题</a>　·　<a href="LICENSE">MIT</a></p>
+<p align="center"><a href="https://github.com/wanglilli/FlashFind/releases/latest"><strong>下载 macOS 版</strong></a>　·　<a href="docs/BENCHMARKS.md">性能实测</a>　·　<a href="https://github.com/wanglilli/FlashFind/issues">反馈问题</a>　·　<a href="LICENSE">Apache 2.0</a></p>
 
 想找最近修改过的设计稿，忘了存在哪个项目文件夹？按 **⌥ 空格**，输入 `设计 ext:pdf;sketch`，点击「修改时间」，就能从最新的版本开始看。选中文件后按空格预览，按 ⌘ 回车在访达中定位。
 
@@ -72,4 +72,8 @@ open dist/FlashFind.app
 
 欢迎提交 Issue 和 Pull Request。反馈搜索问题时请附 macOS 版本、查询表达式、预期结果和脱敏样例。请勿上传个人索引或包含真实目录的日志。
 
-项目采用 [MIT 许可证](LICENSE)。原生窗口和表格实现部分改编自 everything-rs，第三方依赖许可见 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)。FlashFind 是独立项目，与 voidtools 无隶属关系。
+## 许可证
+
+FlashFind 采用 [Apache License 2.0](LICENSE) 开源。各项第三方依赖沿用原有许可证，详情见 [第三方许可声明](THIRD-PARTY-NOTICES.txt)。
+
+Copyright © 2026 wanglilli and FlashFind contributors.
