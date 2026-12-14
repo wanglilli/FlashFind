@@ -1,0 +1,13 @@
+/target/
+*.ffi
+.DS_Store
+/dist/
+/benchmarks/
+*.patch
+*.log
+*.dmg
+*.pkg
+*.p12
+*.pem
+.env
+/.swiftpm/

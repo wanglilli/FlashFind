@@ -1,0 +1,33 @@
+[package]
+name = "flashfind"
+version = "0.4.0"
+edition = "2024"
+license = "MIT"
+description = "Local file-name search for macOS"
+repository = "https://github.com/wanglilli/FlashFind"
+
+[dependencies]
+anyhow = "1"
+libc = "0.2"
+memchr = "2"
+memmap2 = "0.9"
+tempfile = "3"
+unicode-normalization = "0.1"
+bytemuck = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[lib]
+crate-type = ["rlib", "staticlib"]
+
+[dependencies.crossbeam-channel]
+version = "0.5"
+
+[dependencies.serde]
+version = "=1.0.228"
+features = ["derive"]
+
+[dependencies.serde_json]
+version = "1"
